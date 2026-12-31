@@ -1,0 +1,210 @@
+{
+  "retired_operational_status_raw": "6",
+  "classes": {
+    "business_app": {
+      "label": "Business Application",
+      "table": "cmdb_ci_business_app",
+      "include_subclasses": false
+    },
+    "business_service": {
+      "label": "Business Service",
+      "table": "cmdb_ci_service",
+      "include_subclasses": false
+    },
+    "server": {
+      "label": "Server",
+      "table": "cmdb_ci_server",
+      "include_subclasses": true
+    },
+    "cloud_resource": {
+      "label": "Cloud Resource",
+      "table": "cmdb_ci_cmp_resource",
+      "include_subclasses": true
+    },
+    "network_device": {
+      "label": "Network Device",
+      "table": "cmdb_ci_netgear",
+      "include_subclasses": true
+    },
+    "database": {
+      "label": "Database",
+      "table": "cmdb_ci_database",
+      "include_subclasses": true
+    },
+    "data_interface": {
+      "label": "Data Interface",
+      "table": "u_cmdb_ci_data_interface",
+      "include_subclasses": true
+    },
+    "lb_service": {
+      "label": "Load Balancer Service",
+      "table": "cmdb_ci_lb_service",
+      "include_subclasses": true,
+      "extra_fields": [
+        "load_balancer"
+      ]
+    },
+    "lb_pool": {
+      "label": "Load Balancer Pool",
+      "table": "cmdb_ci_lb_pool",
+      "include_subclasses": true,
+      "extra_fields": [
+        "load_balancer"
+      ]
+    }
+  },
+  "allowed_relations": [
+    {
+      "parent_class": "business_app",
+      "child_class": "business_service",
+      "type": "Instantiates::Instance of"
+    },
+    {
+      "parent_class": "business_service",
+      "child_class": "server",
+      "type": "Depends on::Used by"
+    },
+    {
+      "parent_class": "business_service",
+      "child_class": "cloud_resource",
+      "type": "Depends on::Used by"
+    },
+    {
+      "parent_class": "business_service",
+      "child_class": "network_device",
+      "type": "Depends on::Used by"
+    },
+    {
+      "parent_class": "database",
+      "child_class": "server",
+      "type": "Hosted on::Hosts"
+    },
+    {
+      "parent_class": "database",
+      "child_class": "cloud_resource",
+      "type": "Hosted on::Hosts",
+      "note": "Database is parent / Cloud resource is child"
+    },
+    {
+      "parent_class": "network_device",
+      "child_class": "network_device",
+      "type": "Members::Member of",
+      "note": "Stack is parent / Switch is child"
+    },
+    {
+      "parent_class": "business_app",
+      "child_class": "data_interface",
+      "type": "Receives data from::Sends data to",
+      "note": "Receives data from (BA parent / Data Interface child)"
+    },
+    {
+      "parent_class": "data_interface",
+      "child_class": "business_app",
+      "type": "Receives data from::Sends data to",
+      "note": "Sends data to (Data Interface parent / BA child)"
+    },
+    {
+      "parent_class": "business_service",
+      "child_class": "lb_service",
+      "type": "Depends on::Used by",
+      "note": "Business Service is parent / LB Service is child"
+    },
+    {
+      "parent_class": "lb_service",
+      "child_class": "lb_pool",
+      "type": "Depends on::Used by",
+      "note": "LB Service is parent / LB Pool is child"
+    },
+    {
+      "parent_class": "lb_pool",
+      "child_class": "server",
+      "type": "Depends on::Used by",
+      "note": "LB Pool is parent / Server is child"
+    },
+    {
+      "parent_class": "lb_pool",
+      "child_class": "cloud_resource",
+      "type": "Depends on::Used by",
+      "note": "LB Pool is parent / Cloud Resource is child"
+    },
+    {
+      "parent_class": "lb_pool",
+      "child_class": "lb_service",
+      "type": "Depends on::Used by",
+      "note": "LB Pool is parent / LB Service is child (chained load balancing)"
+    }
+  ],
+  "child_constraints": [
+    {
+      "class": "lb_service",
+      "allowed_child_classes": [
+        "lb_pool"
+      ],
+      "allowed_parent_classes": [
+        "business_service",
+        "lb_pool"
+      ]
+    },
+    {
+      "class": "lb_pool",
+      "allowed_child_classes": [
+        "lb_service",
+        "server",
+        "cloud_resource"
+      ],
+      "allowed_parent_classes": [
+        "lb_service"
+      ]
+    }
+  ],
+  "support_group_check": {
+    "enabled": true,
+    "allowed_types": [
+      "itsm"
+    ],
+    "require_active": true,
+    "require_active_member": true,
+    "severity": "Medium"
+  },
+  "field_checks": [
+    {
+      "id": "load_balancer",
+      "field": "load_balancer",
+      "field_label": "Load Balancer",
+      "applies_to_classes": [
+        "lb_service",
+        "lb_pool"
+      ],
+      "allowed_target_classes": [
+        "network_device",
+        "cloud_resource"
+      ],
+      "allowed_targets": [
+        {
+          "class": "network_device",
+          "attribute": "device_type",
+          "attribute_label": "Device Type",
+          "allowed_values": [
+            "Load balancer",
+            "Reverse proxy"
+          ]
+        },
+        {
+          "class": "cloud_resource",
+          "attribute": "u_azure_resource_type",
+          "attribute_label": "Azure Resource Type",
+          "allowed_values": [
+            "microsoft.network/loadbalancers",
+            "microsoft.network/applicationgateways"
+          ]
+        }
+      ],
+      "consistency_pairs": [
+        {
+          "parent_class": "lb_service",
+          "child_class": "lb_pool"
+        }
+      ]
+    }
+  ]
+}

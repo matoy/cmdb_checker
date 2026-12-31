@@ -1,0 +1,133 @@
+{
+  "default_inactive_days": 365,
+  "default_grace_days": 90,
+  "default_lookup_limit": 500,
+  "end_user_exclusion": {
+    "exact_classes": [
+      "cmdb_ci_computer"
+    ],
+    "exclude_subtrees": [
+      "cmdb_ci_pc_hardware",
+      "cmdb_ci_personal_computer",
+      "cmdb_ci_handheld_computing",
+      "cmdb_ci_mobile_device",
+      "cmdb_ci_printer",
+      "cmdb_ci_peripheral",
+      "cmdb_ci_display_hardware",
+      "cmdb_ci_ip_phone",
+      "cmdb_ci_desktop",
+      "cmdb_ci_laptop",
+      "cmdb_ci_workstation",
+      "cmdb_ci_tablet",
+      "u_cmdb_ci_tablet",
+      "cmdb_ci_scanner",
+      "cmdb_ci_monitor"
+    ],
+    "protected_subtrees": [
+      "cmdb_ci_server",
+      "cmdb_ci_vm_instance",
+      "cmdb_ci_vm_object",
+      "cmdb_ci_netgear",
+      "cmdb_ci_database",
+      "cmdb_ci_appl",
+      "cmdb_ci_service",
+      "cmdb_ci_business_app",
+      "cmdb_ci_lb_service",
+      "cmdb_ci_lb_pool",
+      "cmdb_ci_lb",
+      "cmdb_ci_cloud_load_balancer"
+    ],
+    "excluded_label_keywords": [
+      "personal computer",
+      "workstation",
+      "laptop",
+      "desktop",
+      "mobile device",
+      "handheld",
+      "tablet",
+      "printer",
+      "peripheral",
+      "ip phone",
+      "display hardware",
+      "thin client",
+      "docking station",
+      "headset",
+      "keyboard",
+      "mouse"
+    ]
+  },
+  "class_families": [
+    {
+      "family": "Applications & Services",
+      "roots": [
+        "cmdb_ci_business_app",
+        "cmdb_ci_service",
+        "service_offering",
+        "cmdb_ci_appl",
+        "cmdb_ci_app_server",
+        "cmdb_ci_web_site",
+        "cmdb_ci_web_application",
+        "cmdb_ci_database",
+        "cmdb_ci_db_instance"
+      ]
+    },
+    {
+      "family": "Infrastructure & Servers",
+      "roots": [
+        "cmdb_ci_server",
+        "cmdb_ci_vm_instance",
+        "cmdb_ci_vm_object",
+        "cmdb_ci_storage_device",
+        "cmdb_ci_storage_pool",
+        "cmdb_ci_storage_volume",
+        "cmdb_ci_cluster",
+        "cmdb_ci_cloud_resource",
+        "cmdb_ci_datacenter",
+        "cmdb_ci_rack",
+        "cmdb_ci_hardware"
+      ]
+    },
+    {
+      "family": "Network & Security",
+      "roots": [
+        "cmdb_ci_netgear",
+        "cmdb_ci_ip_router",
+        "cmdb_ci_ip_switch",
+        "cmdb_ci_ip_firewall",
+        "cmdb_ci_lb",
+        "cmdb_ci_lb_service",
+        "cmdb_ci_lb_pool",
+        "cmdb_ci_cloud_load_balancer",
+        "cmdb_ci_wap_network",
+        "cmdb_ci_vpn",
+        "cmdb_ci_circuit",
+        "cmdb_ci_certificate"
+      ]
+    }
+  ],
+  "default_family": "Generic / Other",
+  "scoring": {
+    "base_status_1": 55,
+    "base_status_2": 35,
+    "bonus_non_operational": 15,
+    "bonus_install_retired": 10,
+    "bonus_no_governance_all": 10,
+    "bonus_no_governance_partial": 5,
+    "bonus_stale_ci_update": 10,
+    "bonus_retired_relations": 5,
+    "bonus_very_old_ci": 5,
+    "malus_caution_op_status": 20,
+    "malus_recent_ci_update": 10,
+    "malus_external_active_rel": 10,
+    "aggravating_op_status_values": ["2", "6", "100"],
+    "aggravating_op_status_labels": ["non-operational", "retired", "absent"],
+    "aggravating_install_status_values": ["7", "8", "10", "100"],
+    "aggravating_install_status_labels": ["retired", "stolen", "pending disposal", "absent"],
+    "caution_op_status_values": ["3", "4", "5", "7"],
+    "caution_op_status_labels": ["repair in progress", "dr standby", "under development", "in maintenance"],
+    "priority_thresholds": {
+      "high": 75,
+      "medium": 50
+    }
+  }
+}

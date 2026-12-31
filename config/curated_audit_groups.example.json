@@ -1,0 +1,55 @@
+{
+  "metadata": {
+    "source_file": "cmdb_ci.csv",
+    "audit_date": "2026-01-01",
+    "scope_classes": [
+      "Business Application",
+      "Business Service",
+      "Application Software",
+      "Configuration Item"
+    ],
+    "notes": "Fictitious example of a curated duplicate audit (--dup-mode audit). Copy to curated_audit_groups.json (git-ignored) and fill it with groups from your own CMDB export; csv_line refers to the line number in the CSV export."
+  },
+  "groups": [
+    {
+      "group_id": "DUP-001",
+      "canonical_app": "Microsoft 365 / Office 365",
+      "category": "1 - Strict Duplicate / Synonym",
+      "confidence": "High",
+      "csdm_anomaly": false,
+      "csdm_anomaly_detail": "",
+      "rationale": "Same office suite under two historical names, split across Application Software and Configuration Item.",
+      "members": [
+        { "csv_line": 2, "name": "Office365", "role_hint": "auto" },
+        { "csv_line": 3, "name": "Office-M365", "role_hint": "auto" }
+      ]
+    },
+    {
+      "group_id": "DUP-002",
+      "canonical_app": "Contoso CRM",
+      "category": "1 - Strict Duplicate / Synonym",
+      "confidence": "High",
+      "csdm_anomaly": true,
+      "csdm_anomaly_detail": "Business Service 'Contoso CRM - Production' is not linked to Business Application 'Contoso CRM'.",
+      "rationale": "Business Application and Business Service describe the same CRM, plus a legacy Configuration Item.",
+      "members": [
+        { "csv_line": 4, "name": "Contoso CRM", "role_hint": "master_ba" },
+        { "csv_line": 5, "name": "Contoso CRM - Production", "role_hint": "bs_anomaly" },
+        { "csv_line": 6, "name": "CRM Contoso", "role_hint": "auto" }
+      ]
+    },
+    {
+      "group_id": "DUP-003",
+      "canonical_app": "Fabrikam Payroll",
+      "category": "2 - Geo / Entity / Brand Variant",
+      "confidence": "Medium",
+      "csdm_anomaly": false,
+      "csdm_anomaly_detail": "",
+      "rationale": "Same payroll application declared once per country.",
+      "members": [
+        { "csv_line": 7, "name": "Fabrikam Payroll FR", "role_hint": "auto" },
+        { "csv_line": 8, "name": "Fabrikam Payroll UK", "role_hint": "auto" }
+      ]
+    }
+  ]
+}

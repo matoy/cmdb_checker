@@ -1,0 +1,17 @@
+.snow_token.json
+output/
+__pycache__/
+*.pyc
+*.pyo
+output_smoke_test/
+
+# Organisation-specific data (versioned templates: *.example.json)
+config/synonyms_knowledge_base.json
+config/curated_audit_groups.json
+
+# Local inputs, environment files, and TLS certificates/keys
+input/
+.env
+*.pem
+*.crt
+*.key

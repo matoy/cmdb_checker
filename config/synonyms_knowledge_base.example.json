@@ -1,0 +1,102 @@
+{
+  "version": "1.0",
+  "description": "Example knowledge base for ServiceNow CMDB application duplicate detection. Copy to synonyms_knowledge_base.json (git-ignored) and adapt it to your CMDB.",
+  "scope_classes": [
+    "Business Application",
+    "Business Service",
+    "Application Software",
+    "Configuration Item"
+  ],
+  "description_stopwords": ["contoso"],
+  "environment_suffixes": [
+    "production", "prod", "prd", "uat", "test", "preproduction", "preprod", "pre-prod",
+    "staging", "dev", "development", "recette", "ppr", "sandbox", "dr", "qa", "int",
+    "integration", "qualif", "qualification", "training", "formation", "poc", "lab"
+  ],
+  "geo_entity_tokens": [
+    "france", "fr", "uk", "us", "usa", "noram", "north america", "canada", "ca", "mx", "mexico",
+    "china", "cn", "hk", "hong kong", "jp", "japan", "kr", "korea", "asia", "apac", "emea",
+    "eu", "europe", "na", "latam", "br", "brazil", "spain", "portugal", "pt", "italy",
+    "germany", "switzerland", "benelux", "dach",
+    "contoso", "fabrikam"
+  ],
+  "sub_ci_noise_patterns": [
+    "licence", "license", "licensing", "plugin", "connector", "add-in", "error", "issues",
+    "issue", "access", "login", "account", "permissions", "setup", "report", "reports",
+    "tickets", "portal", "batch", "staging", "admin portal", "admin console", "cloud",
+    "online", "onprem"
+  ],
+  "non_app_ci_filter": {
+    "description": "Exclusion rules for purely hardware, peripheral, network/VPN CIs or generic incident labels in Configuration Item (unless linked to an identified application).",
+    "excluded_categories": [
+      "VPN-P2S", "VPN-S2S", "Hardware", "Network", "Peripheral", "Printer", "Phone",
+      "Videoconference Device"
+    ],
+    "excluded_name_prefixes": ["VPN-", "VPN ", "UPS ", "Printer ", "Generic "],
+    "excluded_exact_names": [
+      "access points", "account creation", "account locked", "application", "battery change",
+      "bios", "camera", "certificate", "charger", "computer", "configuration", "docking station",
+      "email", "firewall", "folder access", "hard drive", "headset", "keyboard", "laptop",
+      "mobile phone", "monitor", "mouse", "network", "network drive", "network printer",
+      "new account", "no internet", "password reset", "printer", "router", "scanner", "screen",
+      "shared mailboxes", "sim card", "switch", "tablet", "usb port", "webcam", "wifi",
+      "windows 10", "windows 11"
+    ],
+    "app_allowlist_substrings": [
+      "adobe", "office", "m365", "teams", "salesforce", "sap", "power bi", "powerpoint",
+      "excel", "outlook", "sharepoint", "exchange", "webex", "sccm", "mecm", "intune",
+      "teamviewer", "sftp", "ftp", "chrome", "java", "filezilla", "keepass"
+    ]
+  },
+  "canonical_aliases": [
+    {
+      "canonical": "Microsoft 365 / Office 365",
+      "category_hint": "1 - Strict Duplicate / Synonym",
+      "aliases": ["office365", "office 365", "office m365", "office-m365", "microsoft 365", "m365", "o365"]
+    },
+    {
+      "canonical": "Microsoft Teams",
+      "category_hint": "1 - Strict Duplicate / Synonym",
+      "aliases": ["teams", "ms teams", "microsoft teams"]
+    },
+    {
+      "canonical": "Power BI",
+      "category_hint": "1 - Strict Duplicate / Synonym",
+      "aliases": ["powerbi", "power bi", "power-bi"]
+    },
+    {
+      "canonical": "ServiceNow",
+      "category_hint": "1 - Strict Duplicate / Synonym",
+      "aliases": ["servicenow", "service now", "snow"]
+    },
+    {
+      "canonical": "SAP BusinessObjects (BO)",
+      "category_hint": "1 - Strict Duplicate / Synonym",
+      "aliases": ["sap business object", "sap business objects", "sap businessobjects", "sap bo"]
+    },
+    {
+      "canonical": "Microsoft Endpoint Configuration Manager (MECM / SCCM)",
+      "category_hint": "1 - Strict Duplicate / Synonym",
+      "aliases": ["mecm", "sccm", "microsoft endpoint configuration manager", "system center configuration manager"]
+    },
+    {
+      "canonical": "Salesforce (Platform)",
+      "category_hint": "3 - Suite / Parent vs Module or Sub-CI",
+      "aliases": ["salesforce", "sales force"]
+    },
+    {
+      "canonical": "TeamViewer",
+      "category_hint": "1 - Strict Duplicate / Synonym",
+      "aliases": ["teamviewer", "team viewer"]
+    }
+  ],
+  "suite_hierarchy": {
+    "Microsoft 365 / Office 365": [
+      "excel", "outlook", "powerpoint", "onenote", "planner", "forms", "onedrive",
+      "sharepoint online", "exchange", "exchange (online)"
+    ],
+    "Adobe Suite": [
+      "adobe", "adobe licence", "adobe admin console", "illustrator"
+    ]
+  }
+}
